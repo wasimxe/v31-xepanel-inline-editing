@@ -1,0 +1,93 @@
+[pageHeader table='products']
+
+<script type="module">
+import { DataTable } from './datatable.js';
+import { domCache } from './dom-cache.js';
+
+const container = domCache.get('#products-table');
+if (container) {
+window.dataTable = new DataTable(container, {
+  table: 'products',
+  columns: [
+      {
+          field: 'id',
+          width: 80,
+          title: '<input type="checkbox" class="select-all" data-table="products"> ID',
+          render: (value, row) => `<input type="checkbox" class="row-select" value="${row.id}" data-table="products"> <label>${row.id}</label>`
+      },
+      ...[
+    {
+        "field": "title",
+        "title": "Title",
+        "editable": true,
+        "inputType": "text"
+    },
+    {
+        "field": "sell_price",
+        "title": "Sell Price",
+        "editable": true,
+        "inputType": "number"
+    },
+    {
+        "field": "discount",
+        "title": "Discount",
+        "editable": true,
+        "inputType": "number"
+    },
+    {
+        "field": "quantity",
+        "title": "Quantity",
+        "editable": true,
+        "inputType": "number"
+    },
+    {
+        "field": "category_id",
+        "title": "Category",
+        "editable": true,
+        "inputType": "select",
+        "options": {
+            "1": "Select category"
+        },
+        "render": "(value) => { const options = {\"1\":\"Select category\"}; return options[value] || value; }"
+    },
+    {
+        "field": "display_location",
+        "title": "Display Location",
+        "editable": true,
+        "inputType": "select",
+        "options": {
+            "home": "Home Page",
+            "featured": "Featured Products",
+            "trending": "Trending",
+            "new": "New Arrivals",
+            "sale": "On Sale"
+        },
+        "render": "(value) => { const options = {\"home\":\"Home Page\",\"featured\":\"Featured Products\",\"trending\":\"Trending\",\"new\":\"New Arrivals\",\"sale\":\"On Sale\"}; return options[value] || value; }"
+    },
+    {
+        "field": "total_views",
+        "title": "Total Views",
+        "editable": true,
+        "inputType": "number"
+    },
+    {
+        "field": "sales_count",
+        "title": "Sales Count",
+        "editable": true,
+        "inputType": "number"
+    },
+    {
+        "field": "created_at",
+        "title": "Created At",
+        "render": "(value) => {\r\n                if (!value) return \"Never\";\r\n                const date = new Date(value);\r\n                const now = new Date();\r\n                const diffInMs = now - date;\r\n                const diffInMinutes = Math.floor(diffInMs / (1000 * 60));\r\n                const diffInHours = Math.floor(diffInMinutes / 60);\r\n                const diffInDays = Math.floor(diffInHours / 24);\r\n                const diffInMonths = Math.floor(diffInDays / 30);\r\n                \r\n                if (diffInMinutes < 1) return \"Just now\";\r\n                if (diffInMinutes < 60) return `${diffInMinutes} min${diffInMinutes > 1 ? \"s\" : \"\"} ago`;\r\n                if (diffInHours < 24) return `${diffInHours} hour${diffInHours > 1 ? \"s\" : \"\"} ago`;\r\n                if (diffInDays < 30) return `${diffInDays} day${diffInDays > 1 ? \"s\" : \"\"} ago`;\r\n                return `${diffInMonths} month${diffInMonths > 1 ? \"s\" : \"\"} ago`;\r\n            }"
+    },
+    {
+        "field": "updated_by",
+        "title": "Updated By"
+    }
+]
+  ],
+  actions: ['edit', 'delete']
+});
+}
+</script>

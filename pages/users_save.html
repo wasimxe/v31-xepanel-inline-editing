@@ -1,0 +1,117 @@
+<div class="main-content">
+    <form data-table="users" method="POST" enctype="multipart/form-data" autocomplete="off">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-3">
+                    <div class="card mb-4 h-100" style="cursor: pointer;">
+                        <div class="card-header bg-info text-white d-flex align-items-center">
+                            <i class="bi bi-camera me-2"></i>Profile Photo
+                        </div>
+                        <div class="card-body text-center d-flex flex-column justify-content-center">
+                            <div class="mb-3" data-preview="users-images">
+                                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mx-auto" style="width: 140px; height: 140px;">
+                                    <i class="bi bi-person text-muted" style="font-size: 4rem;"></i>
+                                </div>
+                            </div>
+                            <label class="btn btn-outline-primary" for="photoUpload">
+                                <i class="bi bi-upload me-1"></i> Choose Photo
+                            </label>
+                            <input id="photoUpload" type="file" name="images" accept="image/*" hidden>
+                            <small class="text-muted mt-2 d-block">JPG, PNG or WebP. Max 2MB.</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="card mb-4 h-100">
+                        <div class="card-header bg-primary text-white d-flex align-items-center">
+                            <i class="bi bi-person-fill me-2"></i>Personal Information
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Full Name *</label>
+                                    <input type="text" class="form-control" name="fullname" required maxlength="255" placeholder="Enter full name">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Email Address *</label>
+                                    <input type="email" class="form-control" name="email" required maxlength="320" placeholder="user@example.com">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Username *</label>
+                                    <input type="text" class="form-control" name="username" required maxlength="100" placeholder="Choose a unique username">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Phone Number</label>
+                                    <input type="tel" class="form-control" name="phone" maxlength="20" placeholder="+92 300 1234567">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Password *</label>
+                                    <div class="input-group">
+                                        <input type="password" class="form-control" id="passwordField" name="password" required minlength="8" placeholder="Enter strong password">
+                                        <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn">
+                                            <i class="bi bi-eye" id="passwordIcon"></i>
+                                        </button>
+                                    </div>
+                                    <div class="form-text">Password must be at least 8 characters long</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3">
+                    <div class="card mb-4 h-100">
+                        <div class="card-header bg-warning text-dark d-flex align-items-center">
+                            <i class="bi bi-gear me-2"></i>User Settings
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Role</label>
+                                <select class="form-select" name="role">
+                                    <option value="user">User</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="superadmin">SuperAdmin</option>
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Account Status</label>
+                                <select class="form-select" name="status">
+                                    <option value="inactive">⏸️ Inactive</option>
+                                    <option value="active">✅ Active</option>
+                                    <option value="suspended">🚫 Suspended</option>
+                                </select>
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" name="email_verified" value="1" id="emailVerified">
+                                <label class="form-check-label" for="emailVerified">
+                                    Email Verified
+                                </label>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="bi bi-person-plus me-2"></i>Save User
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

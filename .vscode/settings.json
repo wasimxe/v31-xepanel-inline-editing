@@ -1,0 +1,13 @@
+{
+    "files.exclude": {
+        "**/.vscode": true,
+        "**/00-Backup": true,
+        "**/manifest.json": true,
+        "**/sw.js": true,
+        "**/.htaccess": true,
+        "**/readme.md": true,
+        "**/requirement.md": true,
+        "**/assets/fonts": true,
+        "**/assets/images": true,
+    }
+}

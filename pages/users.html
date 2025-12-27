@@ -1,0 +1,85 @@
+[pageHeader table='users']
+
+<script type="module">
+import { DataTable } from './datatable.js';
+import { domCache } from './dom-cache.js';
+
+const container = domCache.get('#users-table');
+if (container) {
+window.dataTable = new DataTable(container, {
+  table: 'users',
+  columns: [
+      {
+          field: 'id',
+          width: 80,
+          title: '<input type="checkbox" class="select-all" data-table="users"> ID',
+          render: (value, row) => `<input type="checkbox" class="row-select" value="${row.id}" data-table="users"> <label>${row.id}</label>`
+      },
+      ...[
+    {
+        "field": "fullname",
+        "title": "Fullname",
+        "editable": true,
+        "inputType": "text"
+    },
+    {
+        "field": "email",
+        "title": "Email",
+        "editable": true,
+        "inputType": "text"
+    },
+    {
+        "field": "username",
+        "title": "Username",
+        "editable": true,
+        "inputType": "text"
+    },
+    {
+        "field": "phone",
+        "title": "Phone",
+        "editable": true,
+        "inputType": "text"
+    },
+    {
+        "field": "email_verified",
+        "title": "Email Verified",
+        "editable": true,
+        "inputType": "select",
+        "options": [
+            "No",
+            "Yes"
+        ],
+        "render": "(value) => value == 1 ? \"<i class=\\\"bi bi-check-circle text-success\\\" title=\\\"Verified\\\"></i>\" : \"<i class=\\\"bi bi-x-circle text-danger\\\" title=\\\"Not Verified\\\"></i>\""
+    },
+    {
+        "field": "role",
+        "title": "Role",
+        "editable": true,
+        "inputType": "select",
+        "options": {
+            "user": "User",
+            "admin": "Admin",
+            "superadmin": "SuperAdmin"
+        },
+        "render": "(value) => { const options = {\"user\":\"User\",\"admin\":\"Admin\",\"superadmin\":\"SuperAdmin\"}; return options[value] || value; }"
+    },
+    {
+        "field": "last_login_at",
+        "title": "Last Login",
+        "render": "(value) => {\r\n                if (!value) return \"Never\";\r\n                const date = new Date(value);\r\n                const now = new Date();\r\n                const diffInMs = now - date;\r\n                const diffInMinutes = Math.floor(diffInMs / (1000 * 60));\r\n                const diffInHours = Math.floor(diffInMinutes / 60);\r\n                const diffInDays = Math.floor(diffInHours / 24);\r\n                const diffInMonths = Math.floor(diffInDays / 30);\r\n                \r\n                if (diffInMinutes < 1) return \"Just now\";\r\n                if (diffInMinutes < 60) return `${diffInMinutes} min${diffInMinutes > 1 ? \"s\" : \"\"} ago`;\r\n                if (diffInHours < 24) return `${diffInHours} hour${diffInHours > 1 ? \"s\" : \"\"} ago`;\r\n                if (diffInDays < 30) return `${diffInDays} day${diffInDays > 1 ? \"s\" : \"\"} ago`;\r\n                return `${diffInMonths} month${diffInMonths > 1 ? \"s\" : \"\"} ago`;\r\n            }"
+    },
+    {
+        "field": "created_at",
+        "title": "Created At",
+        "render": "(value) => {\r\n                if (!value) return \"Never\";\r\n                const date = new Date(value);\r\n                const now = new Date();\r\n                const diffInMs = now - date;\r\n                const diffInMinutes = Math.floor(diffInMs / (1000 * 60));\r\n                const diffInHours = Math.floor(diffInMinutes / 60);\r\n                const diffInDays = Math.floor(diffInHours / 24);\r\n                const diffInMonths = Math.floor(diffInDays / 30);\r\n                \r\n                if (diffInMinutes < 1) return \"Just now\";\r\n                if (diffInMinutes < 60) return `${diffInMinutes} min${diffInMinutes > 1 ? \"s\" : \"\"} ago`;\r\n                if (diffInHours < 24) return `${diffInHours} hour${diffInHours > 1 ? \"s\" : \"\"} ago`;\r\n                if (diffInDays < 30) return `${diffInDays} day${diffInDays > 1 ? \"s\" : \"\"} ago`;\r\n                return `${diffInMonths} month${diffInMonths > 1 ? \"s\" : \"\"} ago`;\r\n            }"
+    },
+    {
+        "field": "updated_by",
+        "title": "Updated By"
+    }
+]
+  ],
+  actions: ['edit', 'delete']
+});
+}
+</script>

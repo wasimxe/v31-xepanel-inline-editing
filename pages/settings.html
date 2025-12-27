@@ -1,0 +1,96 @@
+<!-- settings.html (fixed form field loading) -->
+<div class="container-fluid p-0">
+   <div class="row g-4">
+       <div class="col-lg-6">
+           <div class="card h-100">
+               <div class="card-header bg-dark-n2 border-0">
+                   <h5 class="mb-0 text-color"><i class="bi bi-palette me-2"></i>Appearance & Navigation</h5>
+               </div>
+               <div class="card-body">
+                   <div class="mb-4">
+                       <label class="form-label fw-semibold text-color">Theme</label>
+                       <select id="themeSelect" class="form-select">
+                           <option value="light">Light</option>
+                           <option value="dark">Dark</option>
+                           <option value="dark-modern">Dark Modern</option>
+                           <option value="navyblue">Navy Blue</option>
+                           <option value="green">Green</option>
+                           <option value="alpha">Alpha</option>
+                           <option value="bravo">Bravo</option>
+                           <option value="charlie">Charlie</option>
+                           <option value="delta">Delta</option>
+                           <option value="echo">Echo</option>
+                       </select>
+                   </div>
+                   <div>
+                       <label class="form-label fw-semibold text-color">Default Page</label>
+                       <select id="defaultPage" class="form-select">
+                           <option value="dashboard">Dashboard</option>
+                           <option value="users">Users</option>
+                           <option value="products">Products</option>
+                           <option value="extensions">Extensions</option>
+                       </select>
+                   </div>
+               </div>
+           </div>
+       </div>
+       <div class="col-lg-6">
+           <div class="card h-100">
+               <div class="card-header bg-dark-n2 border-0">
+                   <h5 class="mb-0 text-color"><i class="bi bi-translate me-2"></i>Language & Region</h5>
+               </div>
+               <div class="card-body">
+                   <div>
+                       <label class="form-label fw-semibold text-color">Language</label>
+                       <select id="languageSelect" class="form-select">
+                           <option value="arabic">العربية</option>
+                           <option value="english">English</option>
+                           <option value="french">Français</option>
+                           <option value="greek">Ελληνικά</option>
+                           <option value="russian">Русский</option>
+                           <option value="spanish">Español</option>
+                           <option value="urdu">اردو</option>
+                       </select>
+                   </div>
+               </div>
+           </div>
+       </div>
+   </div>
+</div>
+<script type="module">
+    import { hooks } from './hooks.js';
+    import { domCache } from './dom-cache.js';
+
+    function initializeSettingsDefaults() {
+        // Use setTimeout to ensure DOM is ready
+        setTimeout(() => {
+            const themeSelect = domCache.get('#themeSelect');
+            const languageSelect = domCache.get('#languageSelect');
+            const defaultPageSelect = domCache.get('#defaultPage');
+
+            if (themeSelect && !themeSelect.dataset.initialized) {
+                themeSelect.value = localStorage.getItem('defaultTheme') || window.config.defaultTheme;
+                themeSelect.dataset.initialized = 'true';
+            }
+            if (languageSelect && !languageSelect.dataset.initialized) {
+                languageSelect.value = localStorage.getItem('language') || window.config.defaultLanguage;
+                languageSelect.dataset.initialized = 'true';
+            }
+            if (defaultPageSelect && !defaultPageSelect.dataset.initialized) {
+                defaultPageSelect.value = localStorage.getItem('defaultPage') || window.config.defaultPage;
+                defaultPageSelect.dataset.initialized = 'true';
+            }
+        }, 50);
+    }
+
+    // Initialize immediately
+    initializeSettingsDefaults();
+
+    // Also add hook listener for when settings page renders
+    hooks.add('page_after_render', (data) => {
+        if (data.pageName === 'settings') {
+            initializeSettingsDefaults();
+        }
+    });
+
+</script>

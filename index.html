@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script>
+        window.config = {
+            appName: "XEPanel",
+            shortName: "XEP",
+            version: "0.2",
+            testMode: true,
+            basePath: '/',
+            defaultPage: "dashboard",
+            defaultTheme: 'navyblue',
+            defaultLanguage: 'english',
+        };
+        document.write('<base href="' + window.config.basePath + '">');
+    </script>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/x-icon" href="assets/images/192.png">
+</head>
+
+<body>
+    <div class="d-flex" id="body-wrapper">
+        <section id="left-bar-wrapper" class="bg-dark-n1 start-0" data-display="normal" data-overlay="false" data-interaction="normal">
+            <div id="left-bar" class="d-flex flex-column h-100 position-relative">
+                <a href="." id="lb-brand" class="app-view py-1 bg-dark-n2 text-center  fw-bold m-0"></a>
+                <div id="lb-search-bar" class="d-flex m-2 mb-1 border-dark-n2">
+                    <input type="text" class="form-control shadow-none w-80" placeholder="Filter menus">
+                </div>
+                <div id="lb-items"></div>
+                <div id="lb-bottom-icons" class="mt-auto border-top border-dark-n2 d-flex flex-column position-relative">
+                    <button class="btn py-2  mt-auto rounded-0 d-none shadow-none"><i class="bi bi-box-arrow-in-right fa-sm"></i></button>
+                    <div class="bg-dark-n2 d-flex w-100 justify-content-between px-3">
+                        <a href="/extensions" class="app-view extensions btn rounded px-3 my-1"><i class="bi bi-puzzle"></i></a>
+                        <a href="/settings" class="app-view settings btn rounded px-3 my-1 "><i class="bi bi-gear fa-sm"></i></a>
+                        <a class="fullscreen btn rounded px-3 my-1"><i class="bi bi-arrows-fullscreen fa-sm"></i></a>
+                        <a href="/login" class="app-view logout btn rounded px-3 my-1"><i class="bi bi-box-arrow-right fa-sm"></i></a>
+                    </div>
+                </div>
+                <div id="lb-pin-btns" class="position-absolute">
+                    <div id="toggle-lb-overlay" class="px-1 bg-dark-n2 cursor-pointer  position-relative"><i class="bi bi-pin-angle fa-2xs"></i><i class="bi bi-slash fa-sm position-absolute top-50 start-50 translate-middle text-light"></i></div>
+                    <div id="toggle-lb-display-compact" class="px-1 bg-dark-n2 cursor-pointer  position-relative"><i class="bi bi-arrow-left-circle fa-2xs"></i><i class="bi bi-slash fa-sm position-absolute top-50 start-50 translate-middle text-light"></i></div>
+                    <div id="toggle-lb-interaction-mouse" class="px-1 bg-dark-n2 cursor-pointer  position-relative"><i class="bi bi-mouse fa-2xs"></i><i class="bi bi-slash fa-sm position-absolute top-50 start-50 translate-middle text-light"></i></div>
+                </div>
+            </div>
+        </section>
+        <section id="middle-panel" class="d-flex flex-column w-100">
+            <section id="top-bar" class="position-relative w-100 d-flex ">
+                <div class="top-0 h-100">
+                    <button id="toggle-lb-display-close" class="h-100 btn px-3 position-relative">
+                        <i class="bi bi-list fa-lg"></i>
+                        <i class="bi bi-slash fa-2x position-absolute top-50 start-50 translate-middle text-light"></i>
+                    </button>
+                </div>
+                <div tabindex="0" class="ms-auto btn btn-outline-primary border-0 rounded-0 px-3 d-flex align-items-center  position-relative tb-item">
+                    <i class="bi bi-envelope fa-lg position-relative"><span class="indicator"></span></i>
+                    <div class="shadow rounded-bottom overflow-hidden tb-dropdown-menu">
+                        <div class="py-2 text-color"><span>You hav 10 new messages</span></div>
+                        <div>
+                            <a href="#" class="d-flex align-items-center px-3 py-2  border-bottom">
+                                <img src="assets/images/users/34/profile.jpg" class="img-fluid rounded-circle" style="width:50px;height:50px">
+                                <div class="d-flex flex-column ms-2 w-100 text-start overflow-hidden">
+                                    <div class="d-flex w-100 align-items-center"><span class="fw-bold">kevin Mitnick</span><i class="bi bi-clock fa-2xs ms-auto text-color"></i><span class="fa-2xs ms-1 text-color">5 min</span></div>
+                                    <span class="text-nowrap text-overflow-ellipsis overflow-hidden">Lorem, ipsum dolor sit amet consectetur adipisicing elit. Assumenda eaque corporis nemo deleniti sed. Vero sunt ab eum porro deserunt.</span>
+                                </div>
+                            </a>
+                        </div>
+                        <a href="#" class="d-block py-2"><span>See all messages</span></a>
+                    </div>
+                </div>
+                <div tabindex="0" class="btn btn-outline-primary border-0 rounded-0 px-3 d-flex align-items-center  position-relative tb-item">
+                    <i class="bi bi-bell fa-lg position-relative"><span class="indicator"></span></i>
+                    <div class="shadow rounded-bottom overflow-hidden tb-dropdown-menu">
+                        <div class="py-2 text-color"><span>You hav 5 new notifications</span></div>
+                        <div>
+                            <a href="#" class="d-flex align-items-center p-2  border-bottom"><i class="bi bi-person-plus fs-sm text-info"></i><span class="ms-2 text-nowrap text-overflow-ellipsis overflow-hidden">A new user added</span></a>
+                        </div>
+                        <a href="#" class="d-block  py-2"><span>See all notifications</span></a>
+                    </div>
+                </div>
+                <div tabindex="0" class="btn btn-outline-primary border-0 rounded-0 px-3 d-flex align-items-center  position-relative tb-item">
+                    <i class="bi bi-kanban fa-lg position-relative"><span class="indicator"></span></i>
+                    <div class="shadow rounded-bottom overflow-hidden tb-dropdown-menu">
+                        <div class="py-2 text-color"><span>You have 3 tasks</span></div>
+                        <div>
+                            <a href="#" class="d-flex flex-column p-2  border-bottom">
+                                <div class="d-flex w-100 align-items-center"><span>Use Bootstrap instead of JS & CSS</span><span class="ms-auto fa-sm">10%</span></div>
+                                <div class="progress" style="height:8px">
+                                    <div class="progress-bar bg-warning" role="progressbar" style="width:10%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </a>
+                        </div>
+                        <a href="#" class="d-block  py-2"><span>See all tasks</span></a>
+                    </div>
+                </div>
+                <div tabindex="0" class="me-0 btn btn-outline-primary border-0 rounded-0 px-2 d-flex align-items-center  position-relative tb-item">
+                    <img src="assets/images/users/34/profile.jpg" class="rounded-circle img-fluid h-100 border border-light border-2">
+                    <span class="ms-1 d-none d-md-inline user-name">Valeria Dokanovic</span>
+                    <div class="text-center shadow rounded-bottom overflow-hidden tb-dropdown-menu">
+                        <div class="d-flex flex-column">
+                            <img src="assets/images/users/34/profile.jpg" width="100" height="100" class="mx-auto mt-2 mb-1 rounded-circle img-fluid">
+                            <span class="h5 m-0 user-name">Valeria Dokanovic</span>
+                            <span class="text-muted mb-2">Innovative 3d artist</span>
+                            <div>
+                                <a href="#" class="d-block py-1 px-3"><i class="bi bi-person fa-sm"></i><span class="ms-1">Profile</span></a>
+                                <a href="/login" class="app-view logout d-block py-1 px-3"><i class="bi bi-box-arrow-right fa-sm"></i><span class="ms-1">Log out</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="pages" class="overflow-auto d-flex flex-column h-100 position-relative top-0 start-0 w-100" data-display="normal">
+                <div class="d-flex ps-4 align-items-stretch shadow-sm position-relative justify-content-between">
+                    <div class="py-2 mt-1"><span class="h2 mb-0" id="page-heading">Dashboard</span></div>
+                    <div>
+                        <button id="toggle-content-display-expand" class="btn p-3"><i class="bi bi-arrows-fullscreen"></i></button>
+                        <button id="toggle-rb-display-close" class="btn p-3"><i class="bi bi-bar-chart-line"></i></button>
+                    </div>
+                </div>
+                <div id="page-content" class="flex-grow-1 overflow-auto p-3"></div>
+                <div class="h-100 overflow-auto end-0 top-0 position-absolute bg-dark-n1 py-3 px-2" id="right-bar" data-display="close">
+                    <div class="accordion" id="rightBarAccordion">
+                        <div class="accordion-item bg-transparent border-secondary">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                                    Featured Products
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#rightBarAccordion">
+                                <div class="accordion-body text-light p-2">
+                                    <div class="list-group list-group-flush bg-transparent">
+
+                                        <div class="bg-transparent border-secondary text-light py-2 px-1">
+                                            <ul class="mb-0">
+                                                <li>Bill and mobile package</li>
+                                                <li>Ai doctor</li>
+                                                <li>Blood bank</li>
+                                                <li>Email campaign system</li>
+                                                <li>All payments easypaisa offers</li>
+                                                <li>Rent properties</li>
+                                                <li>Rent cars</li>
+                                                <li><b>Sells Manager</b></li>
+                                                <ul>
+                                                    <li>Sale Point Module that could work for MegaMalls as well </li>
+                                                    <li>Ai Investment Planner Module according to sell and stock</li>
+                                                    <li>Wholesaler module to track stock among sellers, so can offer new stock to seller with short stock</li>
+                                                    <li>Seller module to request short stock to Wholesaler</li>
+                                                    <li>Module for seller to request specific product to publish for sell on main website</li>
+                                                </ul>
+                                                <li>User / Customer / Agent-Seller / Reseller / Employee Manager Manager</li>
+                                                <li>Inventory/Stock management</li>
+                                                <li>Billing and invoice</li>
+                                                <li>Online plumber and electrician, freelancer like rozgar finder. Connect users with plumbers, tailors, mechanics, tutors, etc.</li>
+                                                <li>Online ticket booking airline and railway</li>
+                                                <li>E learning system</li>
+                                                <li>Ads local</li>
+                                                <li>Social media sell booster, OLX, Facebook, Instagram, WhatsApp</li>
+                                                <li>Resume builder</li>
+                                                <li>Passport size photo builder</li>
+                                                <li>Uber cream bykia and shipping services</li>
+                                                <li>Online donation portal</li>
+                                                <li>Cash in out manager</li>
+                                                <li>Notes & Task manager</li>
+                                                <li>Bulk sms marketing</li>
+                                                <li>WhatsApp auto messaging</li>
+                                                <li>Doctor appointment booking system</li>
+                                                <li>Online survey or polling</li>
+                                                <li>Ready made website publish</li>
+                                                <li>Publish to kahuta.shop</li>
+                                                <li>Sms bases subscription for weather and news and reminder etc</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item bg-transparent border-secondary">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed border-0" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                                    TODO List
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#rightBarAccordion">
+                                <div class="accordion-body p-2">
+                                    <div class="list-group list-group-flush bg-transparent">
+                                        <a href="#" class="py-2 px-1">Expand row idea</a>
+                                        <a href="#" class="py-2 px-1">Breadcrum like windows 11 explorer address bar</a>
+                                        <a href="#" class="py-2 px-1">Tabs if important</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </div>
+    <div class="modal fade" id="loginModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-body p-2 rounded-4">
+                    <nav>
+                        <div class="nav nav-tabs" id="nav-tab" role="tablist">
+                            <button class="nav-link active" id="nav-login-tab" data-bs-toggle="tab" data-bs-target="#tab-login" type="button" role="tab" aria-controls="tab-login" aria-selected="true">Login</button>
+                            <button class="nav-link" id="nav-register-tab" data-bs-toggle="tab" data-bs-target="#tab-register" type="button" role="tab" aria-controls="tab-register" aria-selected="false">Register</button>
+                        </div>
+                    </nav>
+                    <div class="tab-content py-3" id="nav-tabContent">
+                        <form class="tab-pane fade show active" id="tab-login" role="tabpanel" aria-labelledby="nav-login-tab" tabindex="0" data-table="auth">
+                            <div class="text-center mb-3">
+                                <p class="mb-2 text-color">Sign in with:</p>
+                                <div class="d-flex gap-2 justify-content-center">
+                                    <button type="button" class="btn btn-primary rounded-3 px-3">
+                                        <i class="bi bi-facebook"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-primary rounded-3 px-3">
+                                        <i class="bi bi-google"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-primary rounded-3 px-3">
+                                        <i class="bi bi-twitter"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-primary rounded-3 px-3">
+                                        <i class="bi bi-github"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-center mb-3">
+                                <span class="fw-bold text-color">OR</span>
+                            </div>
+                            <div class="mb-3">
+                                <label for="user_login" class="form-label text-color fw-semibold">Username or Email</label>
+                                <input type="text" class="form-control rounded-3" id="user_login" name="username" placeholder="username or email@example.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="user_pwd" class="form-label text-color fw-semibold">Password</label>
+                                <input type="password" class="form-control rounded-3" id="user_pwd" name="password" placeholder="password" required>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-6">
+                                    <a href="#" class="text-decoration-none fw-semibold">Forgot Password?</a>
+                                </div>
+                                <div class="col-6 d-flex align-items-center justify-content-end">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" value="" id="loginCheck" checked />
+                                        <label class="form-check-label text-color" for="loginCheck">Remember me</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 rounded-3 fw-semibold py-2">Sign in</button>
+                        </form>
+                        <form class="tab-pane fade" id="tab-register" role="tabpanel" aria-labelledby="nav-register-tab" tabindex="0" data-table="auth">
+                            <div class="text-center mb-3">
+                                <p class="mb-2 text-color">Sign up with:</p>
+                                <div class="d-flex gap-2 justify-content-center">
+                                    <button type="button" class="btn btn-primary rounded-3 px-3">
+                                        <i class="bi bi-facebook"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-primary rounded-3 px-3">
+                                        <i class="bi bi-google"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-primary rounded-3 px-3">
+                                        <i class="bi bi-twitter"></i>
+                                    </button>
+                                    <button type="button" class="btn btn-primary rounded-3 px-3">
+                                        <i class="bi bi-github"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-center mb-3">
+                                <span class="fw-bold text-color">OR</span>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg_user_name" class="form-label text-color fw-semibold">Full Name</label>
+                                <input type="text" class="form-control rounded-3" id="reg_user_name" name="fullname" placeholder="Full Name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg_username" class="form-label text-color fw-semibold">Username</label>
+                                <input type="text" class="form-control rounded-3" id="reg_username" name="username" placeholder="username">
+                            </div>
+                            <div class="mb-3">
+                                <label for="reg_user_email" class="form-label text-color fw-semibold">Email address</label>
+                                <input type="email" class="form-control rounded-3" id="reg_user_email" name="email" placeholder="name@example.com" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="reg_user_pwd" class="form-label text-color fw-semibold">Password</label>
+                                <input type="password" class="form-control rounded-3" id="reg_user_pwd" name="password" placeholder="password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100 rounded-3 fw-semibold py-2">Register</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js" type="module"></script>
+</body>
+
+</html>

@@ -1,0 +1,185 @@
+<div class="main-content">
+    <form data-table="products" method="POST" enctype="multipart/form-data">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card mb-4">
+                        <div class="card-header bg-success text-white d-flex align-items-center">
+                            <i class="bi bi-info-circle me-2"></i>
+                            Basic Information
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-8">
+                                    <label class="form-label fw-bold">Product Title *</label>
+                                    <input type="text" class="form-control" name="title" placeholder="Enter product name" required>
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label fw-bold">SKU</label>
+                                    <input type="text" class="form-control" name="sku" placeholder="Auto-generated" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Brand</label>
+                                    <input type="text" class="form-control" name="brand" placeholder="Brand name">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Model</label>
+                                    <input type="text" class="form-control" name="model" placeholder="Model number">
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Length x Width x Height (cm)</label>
+                                    <input type="text" class="form-control" name="size" placeholder="0.2 x 2 x 5">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Weight (kg)</label>
+                                    <input type="number" class="form-control" name="weight" placeholder="0.000" step="0.001" min="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-header bg-dark text-white">
+                            <i class="bi bi-images me-2"></i>Product Images
+                        </div>
+                        <div class="card-body">
+                            <div id="imagePreview" class="row g-3"></div>
+                            <div class="d-flex justify-content-center align-items-center mt-2" style="height: 120px; border: 2px dashed #ccc; border-radius: 8px; cursor: pointer;" onclick="document.getElementById('imageUpload').click()">
+                                <i class="bi bi-cloud-arrow-up" style="font-size: 2.5rem; color: #888;"></i>
+                            </div>
+                            <input type="file" id="imageUpload" name="images[]" multiple accept="image/*" style="display:none;">
+                        </div>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-header bg-secondary text-white">
+                            <i class="bi bi-text-paragraph me-2"></i>Product Details
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <label class="form-label fw-bold">Description</label>
+                                    <textarea class="form-control" name="description" rows="4" placeholder="Detailed product description..."></textarea>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold">Specifications</label>
+                                    <textarea class="form-control" name="specifications" rows="4" placeholder="Color: Black&#10;Material: Plastic&#10;Size: Medium"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success btn-lg mb-3">
+                            <i class="bi bi-floppy me-2"></i>Save Product
+                        </button>
+                    </div>
+                    <div class="card mb-4">
+                        <div class="card-header bg-danger text-white d-flex align-items-center">
+                            <i class="bi bi-currency-dollar me-2"></i>Pricing & Stock
+                        </div>
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-4">
+                                    <label class="form-label small fw-bold">Buy Price</label>
+                                    <input type="number" class="form-control form-control-sm" name="buy_price" placeholder="0.0000" step="0.0001" min="0">
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small fw-bold">Sell Price *</label>
+                                    <input type="number" class="form-control form-control-sm" name="sell_price" placeholder="0.0000" step="0.0001" min="0" required>
+                                </div>
+                                <div class="col-4">
+                                    <label class="form-label small fw-bold">Discount %</label>
+                                    <input type="number" class="form-control form-control-sm" name="discount" placeholder="0" min="0" max="100">
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col">
+                                    <label class="form-label small fw-bold">Stock Qty *</label>
+                                    <input type="number" class="form-control form-control-sm" name="quantity" placeholder="0" min="0" required>
+                                </div>
+                                <div class="col">
+                                    <label class="form-label small fw-bold">Warranty in days</label>
+                                    <input type="number" class="form-control form-control-sm" name="warranty_duration" placeholder="12" min="0">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <i class="bi bi-tags me-2"></i>Categories & Tags
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Primary Category *</label>
+                                <select class="form-select form-select-sm" name="category_id" required>
+                                    <option value="1">Select category</option>
+                                    
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card mb-4">
+                        <div class="card-header bg-warning text-dark">
+                            <i class="bi bi-gear me-2"></i>Settings
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Display Location</label>
+                                <select class="form-select form-select-sm" name="display_location">
+                                    <option value="home">Home Page</option>
+                                    <option value="featured">Featured Products</option>
+                                    <option value="trending">Trending</option>
+                                    <option value="new">New Arrivals</option>
+                                    <option value="sale">On Sale</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label small fw-bold">Store Location</label>
+                                <select class="form-select form-select-sm" name="store_location">
+                                    <option value="">Select store location</option>
+                                    <option value="warehouse_a">Warehouse A</option>
+                                    <option value="warehouse_b">Warehouse B</option>
+                                    <option value="main_store">Main Store</option>
+                                    <option value="outlet">Outlet</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.getElementById('imageUpload').addEventListener('change', function (e) {
+        const preview = document.getElementById('imagePreview');
+        preview.innerHTML = '';
+
+        Array.from(e.target.files).forEach((file, index) => {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const col = document.createElement('div');
+                col.className = 'col-md-3';
+                col.innerHTML = `<div class="card">
+                   <img src="${e.target.result}" class="card-img-top" style="height: 150px; object-fit: cover;">
+                   <div class="card-body p-2">
+                       <small class="text-muted">${file.name}</small>
+                       <button type="button" class="btn btn-danger btn-sm float-end" onclick="this.closest('.col-md-3').remove()">×</button>
+                   </div>
+               </div>`;
+                preview.appendChild(col);
+            };
+            reader.readAsDataURL(file);
+        });
+    });
+</script>

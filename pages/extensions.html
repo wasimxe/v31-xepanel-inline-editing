@@ -1,0 +1,235 @@
+<!-- pages/extensions.html -->
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="mb-0">Extension Manager</h4>
+        <div>
+            <button class="btn btn-primary" data-ext-action="new">
+                <i class="bi bi-plus"></i> New Extension
+            </button>
+            <button class="btn btn-primary" data-ext-action="export">
+                <i class="bi bi-download"></i> Export
+            </button>
+            <button class="btn btn-primary" data-ext-action="import">
+                <i class="bi bi-upload"></i> Import
+            </button>
+        </div>
+    </div>
+
+    <div id="extensions-table"></div>
+</div>
+
+<div class="modal fade" id="extensionEditorModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="extensionEditorTitle">Extension Editor</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="extensionForm">
+                    <input type="hidden" id="extensionId" name="id">
+                    <div class="mb-3">
+                        <label class="form-label">Extension Code</label>
+                        <textarea class="form-control font-monospace" name="code" rows="20" style="font-family: 'Courier New', monospace; font-size: 13px;" placeholder="return {
+ id: 'my-extension',
+ name: 'My Extension',
+ description: 'My custom extension',
+ version: '1.0.0',
+ author: 'Author Name',
+ routes: ['users', 'products', '*admin*'],
+ 
+ init() {
+     console.log('Extension initialized');
+ },
+ 
+ activate() {
+     console.log('Extension activated');
+ },
+ 
+ deactivate() {
+     console.log('Extension deactivated');
+ },
+ 
+ hooks: {
+     'hook_name': function(data) {
+         return data;
+     }
+ }
+};"></textarea>
+                    </div>
+                    <div class="alert alert-info">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Available Objects:</strong> hooks, showToast, api, domCache<br>
+                        <strong>Required:</strong> Extension must return an object with 'id', 'name', 'description', 'version', and 'author' properties<br>
+                        <strong>Routes:</strong> Optional array of route patterns. Use '*' for wildcard matching. Omit for global loading.
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" data-ext-action="save">Save Extension</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<input type="file" id="importFile" style="display: none" accept=".json">
+
+<script type="module">
+    import { DataTable } from './datatable.js';
+    import { extensionManager } from './extension-manager.js';
+    import { showToast, showConfirm } from './components.js';
+    import { domCache } from './dom-cache.js';
+
+    class ExtensionDataTable extends DataTable {
+        async loadData() {
+            this.data = extensionManager.getForDataTable();
+            this.filteredData = [...this.data];
+            this.render();
+        }
+
+        renderTable() {
+            const tbody = this.container.querySelector('.datatable-body');
+            const start = (this.currentPage - 1) * this.itemsPerPage;
+            const end = this.itemsPerPage === -1 ? this.filteredData.length : start + this.itemsPerPage;
+            const pageData = this.filteredData.slice(start, end);
+
+            tbody.innerHTML = pageData.map(row => {
+                const cells = this.columns.map(col => {
+                    const value = row[col.field];
+                    let displayValue = col.render ? col.render(value, row) : (value || '');
+                    return `<td>${displayValue}</td>`;
+                }).join('');
+
+                const extension = extensionManager.get(row.id);
+                let actions = `<td><div class="btn-group btn-group-sm">`;
+
+                if (extension && !extension.core) {
+                    const toggleClass = extension.enabled ? 'warning' : 'success';
+                    const toggleIcon = extension.enabled ? 'pause' : 'play';
+
+                    actions += `<button class="btn btn-${toggleClass}" data-ext-action="toggle" data-ext-id="${extension.id}"><i class="bi bi-${toggleIcon}"></i></button>`;
+                    actions += `<button class="btn btn-primary" data-ext-action="edit" data-ext-id="${row.id}"><i class="bi bi-pencil"></i></button>`;
+                    actions += `<button class="btn btn-danger" data-ext-action="delete" data-ext-id="${row.id}"><i class="bi bi-trash"></i></button>`;
+                } else {
+                    actions += `<span class="text-muted small">Core Extension</span>`;
+                }
+
+                actions += `</div></td>`;
+                return `<tr>${cells}${actions}</tr>`;
+            }).join('');
+        }
+    }
+
+    const extActions = {
+        toggle: (id) => {
+            const ext = extensionManager.get(id);
+            ext.enabled ? extensionManager.disable(id) : extensionManager.enable(id);
+        },
+
+        edit: (id) => {
+            const ext = extensionManager.get(id);
+            if (ext.core) return showToast('Core extensions cannot be modified', { type: 'warning' });
+
+            const titleEl = domCache.get('#extensionEditorTitle');
+            const idEl = domCache.get('#extensionId');
+            const codeEl = domCache.get('[name="code"]');
+            const modalEl = domCache.get('#extensionEditorModal');
+
+            if (titleEl && idEl && codeEl && modalEl) {
+                titleEl.textContent = `Edit Extension: ${ext.name}`;
+                idEl.value = ext.id;
+                codeEl.value = extensionManager.extensionData[id]?.code || '';
+                new bootstrap.Modal(modalEl).show();
+            }
+        },
+
+        delete: (id) => {
+            const ext = extensionManager.get(id);
+            if (showConfirm(`Delete "${ext.name}"?`)) extensionManager.uninstall(id);
+        },
+
+        new: () => {
+            const titleEl = domCache.get('#extensionEditorTitle');
+            const formEl = domCache.get('#extensionForm');
+            const modalEl = domCache.get('#extensionEditorModal');
+
+            if (titleEl && formEl && modalEl) {
+                titleEl.textContent = 'New Extension';
+                formEl.reset();
+                new bootstrap.Modal(modalEl).show();
+            }
+        },
+
+        save: () => {
+            const form = domCache.get('#extensionForm');
+            const modalEl = domCache.get('#extensionEditorModal');
+
+            if (form && modalEl) {
+                const data = new FormData(form);
+                const result = data.get('id') ?
+                    extensionManager.update(data.get('id'), data.get('code')) :
+                    extensionManager.install(data.get('code'));
+
+                if (result) {
+                    bootstrap.Modal.getInstance(modalEl).hide();
+                    form.reset();
+                }
+            }
+        },
+
+        export: () => {
+            const data = extensionManager.exportExtensions();
+            const blob = new Blob([data], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `extensions-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        },
+
+        import: () => {
+            const fileInput = domCache.get('#importFile');
+            if (fileInput) fileInput.click();
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        const action = e.target.closest('[data-ext-action]')?.dataset.extAction;
+        const id = e.target.closest('[data-ext-id]')?.dataset.extId;
+        if (action && extActions[action]) {
+            extActions[action](id);
+        }
+    });
+
+    const importFileInput = domCache.get('#importFile');
+    if (importFileInput) {
+        importFileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = () => extensionManager.importExtensions(reader.result);
+                reader.readAsText(file);
+            }
+            e.target.value = '';
+        });
+    }
+
+    const table = domCache.get('#extensions-table');
+    if (table) {
+        new ExtensionDataTable(table, {
+            table: 'extensions',
+            columns: [
+                { field: 'name', title: 'Name' },
+                { field: 'description', title: 'Description' },
+                { field: 'version', title: 'Version' },
+                { field: 'author', title: 'Author' },
+                { field: 'routes', title: 'Routes', render: (v) => v === 'All pages' ? `<span class="badge bg-secondary">${v}</span>` : `<code class="small">${v}</code>` },
+                { field: 'status', title: 'Status', render: (v) => `<span class="badge bg-${v === 'active' ? 'success' : 'secondary'}">${v}</span>` },
+                { field: 'type', title: 'Type', render: (v) => `<span class="badge bg-${v === 'core' ? 'primary' : 'info'}">${v}</span>` },
+                { field: 'dependencies', title: 'Dependencies' }
+            ]
+        });
+    }
+</script>

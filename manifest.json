@@ -1,0 +1,21 @@
+{
+    "name": "XePanel",
+    "description": "XePanel is a powerful tool for managing and monitoring your data.",
+    "short_name": "XE",
+    "start_url": "./",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#4CAF50",
+    "icons": [
+        {
+            "src": "assets/images/192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "assets/images/512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
